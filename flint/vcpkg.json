@@ -1,0 +1,9 @@
+{
+  "dependencies": [
+    "flint",
+    {
+      "name": "getopt-win32",
+      "platform": "windows"
+    }
+  ]
+}

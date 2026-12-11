@@ -1,5 +1,10 @@
 # Fast Polynomial Multiplication and CRT-RSA
 
+## Build
+I recommend building the `flint` project.
+For windows, install MSVC and vcpkg and use `cmake --preset windows-vcpkg` and `cmake --build build --config Release`.
+For linux, install flint yourself (see below) and use `cmake --preset linux-pkgconfig` and `cmake --build build`. 
+
 This is a writeup of [this math overflow post](https://mathoverflow.net/questions/120160/attack-on-crt-rsa) detailing a basic attack on CRT-RSA that is $O(\min(\sqrt{d_p}, \sqrt{d_q}))$. Note that this is not the same as Coppersmith attacks. I was working on a PicoCTF challenge at the time and became interested in this problem. I will detail it better when I have a chance to recall (as well as reorganise this repo). It is based on methods described in the book "Modern Computer Algebra" by von zur Gathen and Gerhard.
 
 Said plainly: for a given small enough bit length $b$, it can break CRT-RSA with a public key $(N,e)$ such that $d_p$ or $d_q$ has bit length at most $2b$. I would estimate this approach might handle $b = 20$ (so $d_p$ bit length at most $40$), with $b = 25$ ($\log_2 d_p \leq 50$) at the top of being reasonable on normal hardware. This is not nearly as strong as Coppersmith. For comparison, the current best practical Coppersmith attack (as of 2025) for 1024 bit moduli is $d_p, d_q < N^{0.067}$ which is a bit length of around $69$.

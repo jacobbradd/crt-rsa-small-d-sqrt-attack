@@ -1,7 +1,15 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.21)
 project(flint_crt_atk LANGUAGES C)
-set(CMAKE_C_STANDARD 17)
+
+# str compare so clang-cl isn't misidentified
+if(CMAKE_C_COMPILER_ID STREQUAL "MSVC")
+    set(CMAKE_C_STANDARD 17) #tsk tsk
+else()
+    set(CMAKE_C_STANDARD 23)
+endif()
+
 set(CMAKE_C_STANDARD_REQUIRED ON)
+
 
 if(WIN32)
     find_package(PThreads4W REQUIRED)

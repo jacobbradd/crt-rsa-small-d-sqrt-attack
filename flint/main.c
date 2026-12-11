@@ -1,16 +1,22 @@
 #define _GNU_SOURCE
 
+/* specific windows stuff, also clang c23 weirdness */
+#ifdef _WIN32
+  #include <wchar.h>
+  #include <getopt.h>
+#else
+  #include <unistd.h>
+#endif
+
 #include <flint/flint.h>
+#ifdef __clang__
+  #undef __attribute__
+#endif
 #include <flint/fmpz.h>
 #include <flint/fmpz_vec.h>
 #include <flint/fmpz_mod.h>
 #include <flint/fmpz_mod_poly.h>
 #include <stdbool.h>
-#ifdef _WIN32
-  #include <getopt.h>
-#else
-  #include <unistd.h>
-#endif
 #define D_WID_SIZE 1024 //must be a power of two
 
 void multi_product(fmpz_mod_poly_t res, fmpz_mod_poly_t polys[], const unsigned SZ, fmpz_mod_ctx_t mctx){

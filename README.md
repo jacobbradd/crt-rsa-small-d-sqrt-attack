@@ -2,8 +2,9 @@
 
 ## Build
 I recommend building the `flint` project.
-- For Windows, install MSVC and vcpkg and use `cmake --preset windows-vcpkg` and `cmake --build build --config Release`.
-- For Linux, install flint yourself (see below) and use `cmake --preset linux-pkgconfig` and `cmake --build build`. 
+- For Windows/MSVC, install MSVC and vcpkg and use `cmake --preset windows-msvc` and `cmake --build build/msvc --config Release`.
+- For Windows/Clang, install Clang and vcpkg and use  `cmake --preset windows-clang` and `cmake --build build/clang`. Note that `$env{VCPKG_ROOT}` must be set.
+- For Linux, install flint yourself (see below) and use `cmake --preset linux` and `cmake --build build`. 
 
 ## Description
 
@@ -25,4 +26,5 @@ At the time I didn't know about FLINT, so I still implemented polynomials and mo
 ## Dependencies
 
 To install GMP on Ubuntu use `sudo apt install -y libgmp-dev`
+
 To install FLINT see [the instructions](https://github.com/flintlib/flint#building-from-source)

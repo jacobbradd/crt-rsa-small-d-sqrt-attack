@@ -2,8 +2,10 @@
 
 ## Build
 I recommend building the `flint` project.
-For windows, install MSVC and vcpkg and use `cmake --preset windows-vcpkg` and `cmake --build build --config Release`.
-For linux, install flint yourself (see below) and use `cmake --preset linux-pkgconfig` and `cmake --build build`. 
+- For Windows, install MSVC and vcpkg and use `cmake --preset windows-vcpkg` and `cmake --build build --config Release`.
+- For Linux, install flint yourself (see below) and use `cmake --preset linux-pkgconfig` and `cmake --build build`. 
+
+## Description
 
 This is a writeup of [this math overflow post](https://mathoverflow.net/questions/120160/attack-on-crt-rsa) detailing a basic attack on CRT-RSA that is $O(\min(\sqrt{d_p}, \sqrt{d_q}))$. Note that this is not the same as Coppersmith attacks. I was working on a PicoCTF challenge at the time and became interested in this problem. I will detail it better when I have a chance to recall (as well as reorganise this repo). It is based on methods described in the book "Modern Computer Algebra" by von zur Gathen and Gerhard.
 
@@ -20,7 +22,7 @@ At some point, when I started using Linux more, it occured to me that I should u
 
 At the time I didn't know about FLINT, so I still implemented polynomials and modular arithmetic manually. A FLINT implementation is given where you can input $N$ and $e$ yourself. It is, of course, much faster.
 
-
+## Dependencies
 
 To install GMP on Ubuntu use `sudo apt install -y libgmp-dev`
 To install FLINT see [the instructions](https://github.com/flintlib/flint#building-from-source)
